@@ -1,0 +1,34 @@
+{
+  "name": "media-tools-video",
+  "version": "0.1.0",
+  "description": "Fit local video under a byte limit with a verified MP4 output, a CLI, and a Node.js API.",
+  "type": "module",
+  "license": "MIT",
+  "author": "grandmaster451",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grandmaster451/media-tools-video.git"
+  },
+  "bugs": {
+    "url": "https://github.com/grandmaster451/media-tools-video/issues"
+  },
+  "homepage": "https://github.com/grandmaster451/media-tools-video#readme",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "bin": {
+    "media-fit": "./bin/media-fit.js"
+  },
+  "files": ["bin/", "src/"],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/demo.js"
+  },
+  "keywords": ["ffmpeg", "video", "mp4", "compression", "upload", "file-size"]
+}

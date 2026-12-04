@@ -1,0 +1,24 @@
+name: Bug report
+description: Help reproduce a problem with Media Fit
+labels: [bug]
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Media Fit version, FFmpeg version, and operating system
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Command and input details
+      description: Include the byte ceiling. A command that generates a synthetic sample is helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What happened and what did you expect?
+      description: Include the error or actual output size when available.
+    validations:
+      required: true
