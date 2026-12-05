@@ -20,19 +20,22 @@ node bin/media-fit.js \
 
 Run the command from a source checkout with Node.js 22+, ffprobe, and an FFmpeg build with libx264 on your PATH. [Prepare the sample clip](#reproduce-the-demo).
 
-## Run from GitHub
+## Run from a checkout
 
 ```sh
-npx --yes --package=github:grandmaster451/media-tools-video#v0.1.0 -- \
-  media-fit input.mov share.mp4 --max-bytes 2097152
+git clone https://github.com/grandmaster451/media-tools-video.git
+cd media-tools-video
+node bin/media-fit.js input.mov share.mp4 --max-bytes 2097152
 ```
 
 The command prints JSON with `inputBytes`, `outputBytes`, `maxBytes`, and `outputPath`. Use a new output path and pass the byte count your destination actually accepts. For example, 2 MiB is 2,097,152 bytes.
 
 ## Use it in Node.js
 
+From a project next to the Media Fit checkout, install the local package.
+
 ```sh
-npm install github:grandmaster451/media-tools-video#v0.1.0
+npm install ../media-tools-video
 ```
 
 ```js
