@@ -1,12 +1,20 @@
 # Media Fit
 
-Fit a local video under an upload limit. Media Fit encodes an H.264 MP4, checks the finished file against your byte limit, and publishes it to a new path only after it passes the check. Use it from the terminal or from Node.js.
+![A 12-second Spring excerpt reduced from 20.89 MiB to 1.73 MiB, under a 2 MiB limit](assets/media-fit-cover.jpg)
 
-**Measured demo.** A synthetic 12-second clip went from **18.22 MiB to 1.84 MiB** under a **2 MiB** ceiling. The same demo rejects a 4,096-byte ceiling and leaves no output. Reproduce both cases with `npm run demo` in a fresh checkout.
+Fit a local video under an upload limit with a CLI or Node.js API that checks the final MP4 size.
 
-## Try it
+```sh
+node bin/media-fit.js \
+  spring.mp4 share.mp4 \
+  --max-bytes 2097152
+```
 
-Requires Node.js 22+ and `ffmpeg` and `ffprobe` on your PATH. Your FFmpeg build must include the `libx264` encoder. The npm package uses your local FFmpeg installation.
+In a measured run, a 12-second excerpt from *Spring* went from **20.89 MiB to 1.73 MiB** under a **2 MiB** limit.
+
+Run the command from a source checkout with Node.js 22+, ffprobe, and an FFmpeg build with libx264 on your PATH. [Prepare the sample clip](#reproduce-the-demo).
+
+## Run from npm
 
 ```sh
 npx --yes --package=media-tools-video@0.1.0 media-fit input.mov share.mp4 --max-bytes 2097152
@@ -44,12 +52,28 @@ Media Fit runs locally with zero npm runtime dependencies. The source and test s
 
 ## Reproduce the demo
 
+Generate a high-quality local export of the **01:10–01:22** excerpt using the [source MP4](https://websooty.tech/media/spring/spring-1080p.mp4), then run Media Fit on that export.
+
 ```sh
-npm run demo
+ffmpeg -ss 70 -i spring-source.mp4 -t 12 -map 0:V:0 -an \
+  -vf scale=1280:-2 -c:v libx264 -preset ultrafast -crf 12 \
+  -pix_fmt yuv420p -map_metadata -1 -movflags +faststart spring.mp4
+node bin/media-fit.js spring.mp4 share.mp4 --max-bytes 2097152
+```
+
+The measured run used FFmpeg 9.0.2 on macOS arm64. Input and output were both 12 seconds. The sizes were **21,902,274** and **1,819,228** bytes. Exact encoding sizes can vary by build.
+
+```sh
+node bin/media-fit.js spring.mp4 rejected.mp4 --max-bytes 4096
+```
+
+This second command exits with `LIMIT_TOO_SMALL` and leaves the destination absent. For an offline example with a generated clip, use `npm run demo`. To run it again, pass a fresh output directory with `npm run demo -- demo-2`.
+
+```sh
 npm test
 ```
 
-The demo makes its own 720p source with FFmpeg's test pattern and a sine tone. The figures above are from macOS arm64 with FFmpeg 9.0.2. Exact encoding sizes can vary by build. To run it again, pass a fresh output directory with `npm run demo -- demo-2`.
+**Media credit.** [Spring](https://studio.blender.org/projects/spring/) © Blender Foundation | cloud.blender.org/spring. The cover uses a cropped frame from a trimmed, resized and re-encoded excerpt with audio removed. The frame and excerpt are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source attribution](https://studio.blender.org/projects/spring/pages/about/)
 
 The size-budgeting approach comes from the video delivery code in [Media Tools](https://media-tools.app/). This release makes that approach available as a standalone CLI and library.
 

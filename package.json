@@ -22,7 +22,7 @@
   "bin": {
     "media-fit": "./bin/media-fit.js"
   },
-  "files": ["bin/", "src/"],
+  "files": ["bin/", "src/", "assets/media-fit-cover.jpg"],
   "engines": {
     "node": ">=22"
   },
