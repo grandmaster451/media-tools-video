@@ -1,34 +1,24 @@
 # Media Fit
 
-[![Play a nine-second demo of a Spring excerpt reduced from 20.89 MiB to 1.73 MiB](assets/media-fit-cover.jpg)](https://github.com/grandmaster451/media-tools-video/blob/main/assets/media-fit-demo.mp4)
+Export a clip under a byte limit. Media Fit is a local CLI and Node.js API that verifies the finished MP4 before saving it.
 
-Cut the clip you want, then export an MP4 that fits the upload limit. Media Fit is a local CLI and Node.js API that checks the finished file before saving it.
+**20.89 MiB → 1.73 MiB** under a **2 MiB** limit. The source is a 12-second cut from *Spring*, 01:10–01:22.
 
-## From a cut to a shareable MP4
+[![Watch the demo. A figure and a dog overlook a mountain valley in Spring.](assets/media-fit-cover.jpg)](https://raw.githubusercontent.com/grandmaster451/media-tools-video/main/assets/media-fit-demo.mp4)
 
-We cut **01:10–01:22** from Blender Foundation’s *Spring* and ran Media Fit with a **2 MiB** cap. The 12-second clip went from **20.89 MiB to 1.73 MiB**.
-
-[Watch the nine-second demo](assets/media-fit-demo.mp4) · [Download MP4](https://raw.githubusercontent.com/grandmaster451/media-tools-video/main/assets/media-fit-demo.mp4) · [Try the Media Tools video editor](https://media-tools.app/trim-video-online)
-
-The demo uses FFmpeg for the cut and Media Fit for the size-checked export. You can also use a clip from your own editor.
-
-```sh
-node bin/media-fit.js \
-  spring.mp4 share.mp4 \
-  --max-bytes 2097152
-```
-
-Run the command from a source checkout with Node.js 22+, ffprobe, and an FFmpeg build with libx264 on your PATH. [Prepare the sample clip](#reproduce-the-demo).
+[Watch the 9-second demo](https://raw.githubusercontent.com/grandmaster451/media-tools-video/main/assets/media-fit-demo.mp4) · [Reproduce the cut](#reproduce-the-demo) · [Open the Media Tools editor](https://media-tools.app/trim-video-online)
 
 ## Run from a checkout
 
 ```sh
 git clone https://github.com/grandmaster451/media-tools-video.git
 cd media-tools-video
-node bin/media-fit.js input.mov share.mp4 --max-bytes 2097152
+node bin/media-fit.js \
+  input.mov share.mp4 \
+  --max-bytes 2097152
 ```
 
-The command prints JSON with `inputBytes`, `outputBytes`, `maxBytes`, and `outputPath`. Use a new output path and pass the byte count your destination actually accepts. For example, 2 MiB is 2,097,152 bytes.
+Requires Node.js 22+, ffprobe, and an FFmpeg build with libx264 on your PATH. Use a new output path and pass the byte count your destination accepts. The command prints the input size, output size, limit, and output path as JSON.
 
 ## Use it in Node.js
 
