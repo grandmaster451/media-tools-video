@@ -4,7 +4,7 @@ Export a clip under a byte limit. Media Fit is a local CLI and Node.js API that 
 
 **20.89 MiB → 1.73 MiB** under a **2 MiB** limit. The source is a 12-second cut from *Spring*, 01:10–01:22.
 
-[![Download the demo. A figure and a dog overlook a mountain valley in Spring.](assets/media-fit-cover.jpg)](https://raw.githubusercontent.com/grandmaster451/media-tools-video/main/assets/media-fit-demo.mp4)
+[![Download the demo. A figure and a dog overlook a mountain valley in Spring.](assets/spring-preview.jpg)](https://raw.githubusercontent.com/grandmaster451/media-tools-video/main/assets/media-fit-demo.mp4)
 
 [Download the 9-second demo](https://raw.githubusercontent.com/grandmaster451/media-tools-video/main/assets/media-fit-demo.mp4) · [Reproduce the cut](#reproduce-the-demo) · [Media Tools editor](https://media-tools.app/trim-video-online)
 
