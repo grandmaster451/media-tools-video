@@ -4,6 +4,8 @@ Export a clip under a byte limit. Media Fit is a local CLI and Node.js API that 
 
 **20.89 MiB → 1.73 MiB** under a **2 MiB** limit. The source is a 12-second cut from *Spring*, 01:10–01:22.
 
+Media Fit is an open-source component derived from the video delivery code in [Media Tools](https://media-tools.app/). The main Media Tools codebase is private.
+
 [![Download the demo. A figure and a dog overlook a mountain valley in Spring.](assets/spring-preview.jpg)](https://raw.githubusercontent.com/grandmaster451/media-tools-video/main/assets/media-fit-demo.mp4)
 
 [Download the 9-second demo](https://raw.githubusercontent.com/grandmaster451/media-tools-video/main/assets/media-fit-demo.mp4) · [Reproduce the cut](#reproduce-the-demo) · [Media Tools editor](https://media-tools.app/trim-video-online)
@@ -77,7 +79,5 @@ npm test
 ```
 
 **Media credit.** [Spring](https://studio.blender.org/projects/spring/) © Blender Foundation | cloud.blender.org/spring. The cover and demo use a trimmed, cropped, resized and re-encoded excerpt with audio removed. The demo adds text overlays. The film material in the cover and demo is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source attribution](https://studio.blender.org/projects/spring/pages/about/)
-
-The size-budgeting approach comes from the video delivery code in [Media Tools](https://media-tools.app/). This release makes that approach available as a standalone CLI and library.
 
 [Report a bug](https://github.com/grandmaster451/media-tools-video/issues) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT License](LICENSE)
