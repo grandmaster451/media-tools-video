@@ -61,7 +61,7 @@ ffmpeg -ss 70 -i spring-source.mp4 -t 12 -map 0:V:0 -an \
 node bin/media-fit.js spring.mp4 share.mp4 --max-bytes 2097152
 ```
 
-The measured run used FFmpeg 9.0.2 on macOS arm64. Input and output were both 12 seconds. The sizes were **21,902,274** and **1,819,228** bytes. Exact encoding sizes can vary by build.
+The measured run used FFmpeg 9.0.2 on macOS arm64. Input and output were both 12 seconds. The sizes were **21,902,274** and **1,819,228** bytes. The exact output size can vary between runs. Media Fit checks the finished file against the limit each time.
 
 ```sh
 node bin/media-fit.js spring.mp4 rejected.mp4 --max-bytes 4096
