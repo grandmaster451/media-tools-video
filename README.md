@@ -1,8 +1,16 @@
 # Media Fit
 
-![A 12-second Spring excerpt reduced from 20.89 MiB to 1.73 MiB, under a 2 MiB limit](assets/media-fit-cover.jpg)
+[![Play a nine-second demo of a Spring excerpt reduced from 20.89 MiB to 1.73 MiB](assets/media-fit-cover.jpg)](https://github.com/grandmaster451/media-tools-video/blob/main/assets/media-fit-demo.mp4)
 
-Fit a local video under an upload limit with a CLI or Node.js API that checks the final MP4 size.
+Cut the clip you want, then export an MP4 that fits the upload limit. Media Fit is a local CLI and Node.js API that checks the finished file before saving it.
+
+## From a cut to a shareable MP4
+
+We cut **01:10–01:22** from Blender Foundation’s *Spring* and ran Media Fit with a **2 MiB** cap. The 12-second clip went from **20.89 MiB to 1.73 MiB**.
+
+[Watch the nine-second demo](assets/media-fit-demo.mp4) · [Download MP4](https://raw.githubusercontent.com/grandmaster451/media-tools-video/main/assets/media-fit-demo.mp4) · [Try the Media Tools video editor](https://media-tools.app/trim-video-online)
+
+The demo uses FFmpeg for the cut and Media Fit for the size-checked export. You can also use a clip from your own editor.
 
 ```sh
 node bin/media-fit.js \
@@ -10,14 +18,13 @@ node bin/media-fit.js \
   --max-bytes 2097152
 ```
 
-In a measured run, a 12-second excerpt from *Spring* went from **20.89 MiB to 1.73 MiB** under a **2 MiB** limit.
-
 Run the command from a source checkout with Node.js 22+, ffprobe, and an FFmpeg build with libx264 on your PATH. [Prepare the sample clip](#reproduce-the-demo).
 
-## Run from npm
+## Run from GitHub
 
 ```sh
-npx --yes --package=media-tools-video@0.1.0 media-fit input.mov share.mp4 --max-bytes 2097152
+npx --yes --package=github:grandmaster451/media-tools-video#v0.1.0 -- \
+  media-fit input.mov share.mp4 --max-bytes 2097152
 ```
 
 The command prints JSON with `inputBytes`, `outputBytes`, `maxBytes`, and `outputPath`. Use a new output path and pass the byte count your destination actually accepts. For example, 2 MiB is 2,097,152 bytes.
@@ -25,7 +32,7 @@ The command prints JSON with `inputBytes`, `outputBytes`, `maxBytes`, and `outpu
 ## Use it in Node.js
 
 ```sh
-npm install media-tools-video
+npm install github:grandmaster451/media-tools-video#v0.1.0
 ```
 
 ```js
@@ -52,9 +59,12 @@ Media Fit runs locally with zero npm runtime dependencies. The source and test s
 
 ## Reproduce the demo
 
-Generate a high-quality local export of the **01:10–01:22** excerpt using the [source MP4](https://websooty.tech/media/spring/spring-1080p.mp4), then run Media Fit on that export.
+Clone the repository and prepare the sample from the [source MP4](https://websooty.tech/media/spring/spring-1080p.mp4).
 
 ```sh
+git clone https://github.com/grandmaster451/media-tools-video.git
+cd media-tools-video
+curl -fL https://websooty.tech/media/spring/spring-1080p.mp4 -o spring-source.mp4
 ffmpeg -ss 70 -i spring-source.mp4 -t 12 -map 0:V:0 -an \
   -vf scale=1280:-2 -c:v libx264 -preset ultrafast -crf 12 \
   -pix_fmt yuv420p -map_metadata -1 -movflags +faststart spring.mp4
@@ -73,7 +83,7 @@ This second command exits with `LIMIT_TOO_SMALL` and leaves the destination abse
 npm test
 ```
 
-**Media credit.** [Spring](https://studio.blender.org/projects/spring/) © Blender Foundation | cloud.blender.org/spring. The cover uses a cropped frame from a trimmed, resized and re-encoded excerpt with audio removed. The frame and excerpt are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source attribution](https://studio.blender.org/projects/spring/pages/about/)
+**Media credit.** [Spring](https://studio.blender.org/projects/spring/) © Blender Foundation | cloud.blender.org/spring. The cover and demo use a trimmed, cropped, resized and re-encoded excerpt with audio removed. The demo adds text overlays. The film material in the cover and demo is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Source attribution](https://studio.blender.org/projects/spring/pages/about/)
 
 The size-budgeting approach comes from the video delivery code in [Media Tools](https://media-tools.app/). This release makes that approach available as a standalone CLI and library.
 
